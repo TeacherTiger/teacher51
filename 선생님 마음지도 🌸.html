@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/Administrator/Downloads/teacher-heart-map_3.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>선생님 마음지도 🌸</title>
+<link href="./선생님 마음지도 🌸_files/css2" rel="stylesheet">
+<script src="./선생님 마음지도 🌸_files/chart.umd.min.js.다운로드"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden;background:#f8f9ff}
+.page{display:none;min-height:100vh}
+.page.active{display:flex;flex-direction:column}
+
+/* HOME */
+#p-home{background:linear-gradient(145deg,#fffde7 0%,#fff3e0 40%,#fce4ec 100%);align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+#p-home::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,224,178,.6),transparent 50%),radial-gradient(circle at 80% 70%,rgba(252,228,236,.7),transparent 50%)}
+.home-card{background:rgba(255,255,255,.93);border-radius:32px;padding:48px 40px;max-width:480px;width:100%;text-align:center;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.10),0 4px 16px rgba(0,0,0,.06)}
+.mascots{font-size:68px;line-height:1;margin-bottom:16px}
+.home-title{font-size:28px;font-weight:800;color:#2d2d2d;margin-bottom:10px}
+.home-sub{font-size:14px;color:#888;line-height:1.9;margin-bottom:24px}
+.home-sub strong{color:#FF9A9E;font-weight:700}
+.step-pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:28px}
+.step-pill{font-size:11px;padding:4px 11px;border-radius:50px;background:#f3f3f3;color:#888;font-weight:600}
+.btn-big{display:block;width:100%;padding:16px 24px;border:none;border-radius:18px;font-size:16px;font-weight:700;cursor:pointer;transition:all .22s;margin-bottom:12px;font-family:inherit}
+.btn-student{background:linear-gradient(135deg,#FF9A9E,#F6A0C0);color:white;box-shadow:0 8px 24px rgba(255,154,158,.35)}
+.btn-teacher{background:linear-gradient(135deg,#7C83FD,#96BAFF);color:white;box-shadow:0 8px 24px rgba(124,131,253,.30)}
+.btn-big:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.18)}
+
+/* SURVEY */
+#p-survey{background:linear-gradient(145deg,#f0f4ff,#fde8f0);align-items:center;justify-content:center;padding:16px}
+.survey-card{background:white;border-radius:28px;padding:34px 32px;max-width:580px;width:100%;box-shadow:0 16px 56px rgba(0,0,0,.09);max-height:94vh;overflow-y:auto}
+.prog-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.prog-label{font-size:11px;color:#bbb;font-weight:600}
+.prog-track{height:6px;background:#f0f0f0;border-radius:4px;overflow:hidden;margin-bottom:26px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#FF9A9E,#FAD0C4);border-radius:4px;transition:width .45s ease}
+.q-icon{font-size:46px;text-align:center;margin-bottom:8px}
+.q-dim{font-size:11px;color:#FF9A9E;font-weight:700;text-align:center;letter-spacing:1.5px;margin-bottom:8px}
+.q-text{font-size:18px;font-weight:700;color:#2d2d2d;text-align:center;line-height:1.55;margin-bottom:26px}
+.rating-row{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.rb{flex:1;max-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:2.5px solid #eee;border-radius:16px;cursor:pointer;transition:all .18s;background:white;padding:10px 4px;font-family:inherit;aspect-ratio:.88}
+.rb:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.rb .re{font-size:22px;line-height:1}
+.rb .rl{font-size:9px;color:#c0c0c0;font-weight:600;text-align:center;line-height:1.3}
+.nav-row{display:flex;gap:10px;align-items:center}
+.btn-prev{padding:12px 16px;background:#f5f5f5;border:none;border-radius:12px;font-size:13px;color:#aaa;cursor:pointer;font-family:inherit;font-weight:600;transition:all .18s;flex-shrink:0}
+.btn-prev:disabled{opacity:.3;cursor:not-allowed}
+.btn-nxt{flex:1;padding:13px;background:linear-gradient(135deg,#FF9A9E,#F6A0C0);border:none;border-radius:12px;font-size:15px;font-weight:700;color:white;cursor:pointer;font-family:inherit;transition:all .18s}
+.btn-nxt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,154,158,.4)}
+.btn-nxt:disabled{opacity:.4;cursor:not-allowed}
+.txt-input{width:100%;padding:12px 16px;border:2.5px solid #eee;border-radius:12px;font-size:15px;outline:none;font-family:inherit;transition:border-color .2s;margin-bottom:8px}
+.txt-input:focus{border-color:#FF9A9E}
+.privacy-note{font-size:12px;color:#ccc;margin-bottom:18px;text-align:center}
+
+/* NAME PICKER */
+.name-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.name-btn{padding:11px 6px;border:2px solid #eee;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;background:white;color:#555;transition:all .15s;line-height:1.2}
+.name-btn:hover{border-color:#FF9A9E;background:#fff5f5;transform:scale(1.04)}
+.name-btn.sel{border-color:#FF9A9E;background:linear-gradient(135deg,#FF9A9E22,#F6A0C022);color:#d63384;box-shadow:0 3px 10px rgba(255,154,158,.25)}
+
+/* CHIPS */
+.pick-tabs{display:flex;gap:8px;margin-bottom:14px}
+.pick-tab{flex:1;padding:10px 8px;border:2.5px solid #eee;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;background:white;transition:all .18s;color:#aaa}
+.pick-tab.good.on{border-color:#4ade80;background:#f0fdf4;color:#16a34a}
+.pick-tab.bad.on{border-color:#fb7185;background:#fff1f2;color:#e11d48}
+.chip-cat{font-size:10px;font-weight:800;color:#bbb;letter-spacing:1.2px;margin:10px 0 6px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}
+.chip{padding:7px 13px;border:2px solid #eee;border-radius:50px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;background:white;transition:all .15s;color:#555;line-height:1}
+.chip:hover{background:#fafafa;transform:scale(1.03)}
+.chip.sel-g{border-color:#4ade80;background:#dcfce7;color:#15803d}
+.chip.sel-b{border-color:#fb7185;background:#ffe4e6;color:#be123c}
+.chip.sel-y{border-color:#fbbf24;background:#fef9c3;color:#92400e}
+.chip.sel-p{border-color:#a78bfa;background:#f3e8ff;color:#6d28d9}
+.chip.sel-bl{border-color:#60a5fa;background:#dbeafe;color:#1d4ed8}
+
+/* STAR */
+.act-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f8f8f8}
+.act-item:last-child{border-bottom:none}
+.act-icon{font-size:22px;flex-shrink:0}
+.act-name{font-size:14px;font-weight:700;color:#2d2d2d;flex:1}
+.stars{display:flex;gap:3px}
+.star{font-size:24px;cursor:pointer;transition:transform .1s;filter:grayscale(1);opacity:.3}
+.star.on{filter:none;opacity:1;transform:scale(1.1)}
+.star:hover{transform:scale(1.22)}
+
+/* DONE */
+#p-done{background:linear-gradient(145deg,#e0f7f4,#e8f5e9);align-items:center;justify-content:center;padding:20px}
+.done-card{background:white;border-radius:28px;padding:52px 38px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 56px rgba(0,0,0,.09)}
+.btn-home{padding:14px 40px;background:linear-gradient(135deg,#84fab0,#8fd3f4);border:none;border-radius:14px;font-size:16px;font-weight:700;color:#2d2d2d;cursor:pointer;font-family:inherit}
+
+/* LOGIN */
+#p-login{background:linear-gradient(145deg,#667eea,#764ba2);align-items:center;justify-content:center;padding:20px}
+.login-card{background:white;border-radius:28px;padding:48px 38px;max-width:370px;width:100%;text-align:center;box-shadow:0 24px 72px rgba(0,0,0,.22)}
+.pw-input{width:100%;padding:13px 18px;border:2.5px solid #eee;border-radius:14px;font-size:16px;text-align:center;outline:none;letter-spacing:4px;font-family:inherit;margin-bottom:14px;transition:border-color .2s}
+.pw-input:focus{border-color:#667eea}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:14px;font-size:16px;font-weight:700;color:white;cursor:pointer;font-family:inherit;margin-bottom:12px}
+
+/* DASHBOARD */
+#p-dash{background:#f0f2f8;overflow:hidden}
+.dash-hdr{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dash-hdr h1{font-size:18px;font-weight:800}
+.dash-hdr p{font-size:12px;opacity:.72;margin-top:2px}
+.hbtn{padding:7px 14px;border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s}
+.hbtn-reset{background:rgba(255,255,255,.18);color:white;margin-left:8px}
+.hbtn-out{background:white;color:#667eea}
+.dash-tabs{display:flex;background:white;border-bottom:2px solid #eee;padding:0 26px;overflow-x:auto;flex-shrink:0;gap:0}
+.dash-tab{padding:13px 16px;font-size:13px;font-weight:700;color:#bbb;cursor:pointer;border-bottom:3px solid transparent;transition:all .18s;white-space:nowrap;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.dash-tab.on{color:#667eea;border-bottom-color:#667eea}
+.dash-content{flex:1;overflow-y:auto}
+.dash-tab-body{display:none;padding:22px 26px;max-width:1160px;width:100%;margin:0 auto}
+.dash-tab-body.on{display:block}
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 2px 14px rgba(0,0,0,.05);margin-bottom:18px}
+.card-title{font-size:15px;font-weight:700;color:#2d2d2d;margin-bottom:14px}
+.card-sub{font-size:12px;color:#bbb;margin-top:-10px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sc{background:white;border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.sc-val{font-size:34px;font-weight:800;line-height:1;margin-bottom:4px}
+.sc-lbl{font-size:12px;color:#999}
+.ch-wrap{position:relative;height:260px}
+.dist-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dist-lbl{width:90px;font-size:11px;color:#666;flex-shrink:0}
+.dist-bar{flex:1;height:18px;border-radius:9px;overflow:hidden;background:#f5f5f5;display:flex}
+.dist-avg{width:28px;font-size:12px;font-weight:700;text-align:right}
+.rank-item{display:flex;align-items:center;gap:12px;padding:13px;border-radius:14px;margin-bottom:9px;background:#fafafa}
+.rank-num{font-size:20px;font-weight:900;width:30px;text-align:center;flex-shrink:0}
+.rank-icon{font-size:26px;flex-shrink:0}
+.rank-name{flex:1;font-size:14px;font-weight:700;color:#2d2d2d}
+.rank-bar-wrap{height:6px;background:#eee;border-radius:4px;overflow:hidden;margin-top:4px}
+.rank-bar{height:100%;border-radius:4px}
+.msg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.msg-item{border-radius:14px;padding:12px 14px}
+.msg-author{font-size:11px;color:#999;margin-bottom:4px}
+.msg-txt{font-size:13px;color:#444;line-height:1.6}
+.idea-item{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.idea-author{font-size:11px;color:#7c3aed;margin-bottom:3px;font-weight:700}
+.idea-txt{font-size:13px;color:#4c1d95;line-height:1.55}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag-cloud span{border-radius:50px;padding:5px 11px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.subj-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.subj-icon{font-size:19px;flex-shrink:0}
+.subj-lbl{width:55px;font-size:12px;color:#444;font-weight:700;flex-shrink:0}
+.subj-bar-wrap{flex:1;height:18px;background:#f5f5f5;border-radius:9px;overflow:hidden}
+.subj-bar{height:100%;border-radius:9px;transition:width .5s}
+.subj-cnt{width:36px;font-size:12px;font-weight:700;text-align:right;color:#667eea}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:8px 5px;font-size:10px;color:#aaa;font-weight:700;text-align:center;border-bottom:2px solid #f0f0f0;white-space:nowrap}
+th:first-child{text-align:left;padding-left:10px}
+td{padding:8px 5px;text-align:center;border-bottom:1px solid #f8f8f8}
+td:first-child{text-align:left;padding-left:10px;font-weight:700}
+tr:last-child td{border-bottom:none}
+
+/* GAUGE */
+.gauge-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.gauge-card{background:white;border-radius:18px;padding:20px 16px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.gauge-wrap{position:relative;margin-bottom:4px}
+.gauge-icon{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:20px}
+.gauge-lbl{font-size:12px;color:#999;margin-top:8px;font-weight:600}
+
+/* HEATMAP BARS */
+.heat-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f8f8f8}
+.heat-row:last-child{border-bottom:none}
+.heat-icon{font-size:18px;flex-shrink:0;width:22px;text-align:center}
+.heat-lbl{width:82px;font-size:12px;font-weight:700;color:#444;flex-shrink:0}
+.heat-bar-wrap{flex:1;height:14px;background:#f0f0f0;border-radius:7px;overflow:hidden}
+.heat-bar{height:100%;border-radius:7px;transition:width .6s ease}
+.heat-val{width:28px;font-size:13px;font-weight:800;text-align:right;flex-shrink:0}
+.heat-grade{font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;flex-shrink:0;width:54px;text-align:center}
+
+/* AI */
+.ai-btn{width:100%;padding:15px;background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:14px;font-size:16px;font-weight:700;color:white;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:16px}
+.ai-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(102,126,234,.4)}
+.ai-btn:disabled{opacity:.6;cursor:not-allowed}
+.ai-loading{display:flex;flex-direction:column;align-items:center;padding:32px;color:#aaa;gap:14px}
+.ai-spinner{width:40px;height:40px;border:4px solid #eee;border-top-color:#667eea;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-output{padding:4px 0;line-height:1.8}
+.ai-section-title{font-size:16px;font-weight:800;color:#2d2d2d;margin:20px 0 8px;padding:12px 16px;background:linear-gradient(135deg,#f0f4ff,#f3e8ff);border-radius:12px;border-left:4px solid #667eea}
+.ai-section-title:first-child{margin-top:4px}
+@media(max-width:640px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .gauge-row{grid-template-columns:1fr 1fr}
+  .survey-card{padding:24px 18px}
+  .rb{max-width:62px}.rb .re{font-size:20px}
+  .dash-hdr,.dash-tab-body{padding:14px 16px}
+  .star{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="p-home" class="page active">
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:20px">
+    <div class="home-card">
+      <div class="mascots">🦆🐯</div>
+      <h1 class="home-title">선생님 마음지도</h1>
+      <p class="home-sub">선생님과 우리 반의 마음을 함께 살펴봐요!<br><strong>솔직하게</strong> 답할수록 선생님에게 도움이 돼요 💛</p>
+      <div class="step-pills">
+        <span class="step-pill">👋 이름</span>
+        <span class="step-pill">💬 관계 8문항</span>
+        <span class="step-pill">👍👎 좋았던/아쉬운 것</span>
+        <span class="step-pill">📚 과목 강조</span>
+        <span class="step-pill">🎯 수업 방향</span>
+        <span class="step-pill">⭐ 활동 평점</span>
+        <span class="step-pill">🏫 학급 의견</span>
+        <span class="step-pill">💌 메시지</span>
+      </div>
+      <button class="btn-big btn-student" onclick="beginSurvey()">📝 설문 참여하기</button>
+      <button class="btn-big btn-teacher" onclick="showPage(&#39;login&#39;)">👩‍🏫 선생님 결과 보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- SURVEY -->
+<div id="p-survey" class="page">
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:16px">
+    <div class="survey-card" id="survey-card"></div>
+  </div>
+</div>
+
+<!-- DONE -->
+<div id="p-done" class="page">
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:20px">
+    <div class="done-card">
+      <div style="font-size:72px;margin-bottom:16px;line-height:1">🌸✨</div>
+      <h2 style="font-size:26px;font-weight:800;color:#2d2d2d;margin-bottom:10px">고마워요!</h2>
+      <p style="font-size:14px;color:#666;line-height:1.9;margin-bottom:34px">설문에 참여해줘서 정말 고마워요.<br>솔직한 마음을 나눠줘서 선생님이<br>정말 기뻐할 거예요 💛</p>
+      <button class="btn-home" onclick="showPage(&#39;home&#39;)">처음으로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="p-login" class="page">
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:20px">
+    <div class="login-card">
+      <div style="font-size:56px;margin-bottom:12px">🔐</div>
+      <h2 style="font-size:22px;font-weight:800;color:#2d2d2d;margin-bottom:24px">선생님 전용 공간</h2>
+      <input type="password" class="pw-input" id="pw-input" placeholder="비밀번호 입력" onkeypress="if(event.key===&#39;Enter&#39;)doLogin()">
+      <button class="btn-login" onclick="doLogin()">결과 보기 →</button>
+      <p style="font-size:12px;color:#ccc">초기 비밀번호: teacher1234</p>
+      <p style="font-size:13px;color:#e53e3e;margin-top:8px;display:none" id="login-err">비밀번호가 맞지 않아요 🙅</p>
+      <br><button style="background:none;border:none;color:#bbb;cursor:pointer;font-size:13px;margin-top:8px;font-family:inherit" onclick="showPage(&#39;home&#39;)">← 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="p-dash" class="page">
+  <div class="dash-hdr">
+    <div><h1>🌸 선생님 마음지도 결과</h1><p id="dash-sub">창원 북성초등학교 5학년 1반</p></div>
+    <div>
+      <button class="hbtn hbtn-out" onclick="showPage(&#39;home&#39;)">나가기</button>
+      <button class="hbtn hbtn-reset" onclick="doReset()">🗑 초기화</button>
+    </div>
+  </div>
+  <div class="dash-tabs" id="dash-tabs"></div>
+  <div class="dash-content" id="dash-content"></div>
+</div>
+
+<script>
+/* ═══ CONFIG ═══ */
+const KEY='thm_v3';
+function getPW(){return localStorage.getItem('thm_pw')||'teacher1234';}
+function setPW(pw){localStorage.setItem('thm_pw',pw);}
+const EMOJIS=['😢','😕','😐','🙂','😊'];
+const ELABELS=['전혀\n아니에요','별로\n아니에요','보통이에요','그래요','매우\n그래요!'];
+const ECOLORS=['#ef4444','#f97316','#eab308','#84cc16','#22c55e'];
+
+const QS=[
+  {dim:'심리적 안전',text:'선생님 앞에서 내 생각을 자유롭게 말할 수 있어요',icon:'💬'},
+  {dim:'친밀감',    text:'선생님이 나를 좋아한다고 느껴요',                  icon:'🤗'},
+  {dim:'지지',      text:'어려운 일이 생기면 선생님께 도움을 요청할 수 있어요',icon:'🤝'},
+  {dim:'경청',      text:'선생님은 내 이야기를 잘 들어주세요',                icon:'👂'},
+  {dim:'수업 즐거움',text:'선생님 수업 시간이 즐거워요',                      icon:'✨'},
+  {dim:'공정함',    text:'선생님은 우리 반 학생들을 공평하게 대해요',          icon:'⚖️'},
+  {dim:'격려',      text:'선생님의 칭찬과 격려가 나에게 힘이 돼요',            icon:'🌟'},
+  {dim:'정서 안정', text:'선생님과 함께 있으면 마음이 편안해요',               icon:'🌸'},
+];
+
+const LIKED=[
+  {cat:'📚 수업 방식',items:['설명을 잘 해줘요','재미있는 활동을 해요','칭찬을 자주 해줘요','천천히 설명해줘요','질문을 잘 받아줘요','모둠 활동이 재미있어요','영상·자료를 잘 써요','쉽게 가르쳐줘요']},
+  {cat:'🏫 학급 운영',items:['규칙이 공평해요','내 의견을 잘 들어줘요','자유 시간을 줘요','게임·놀이를 해요','생일을 챙겨줘요','화내지 않고 대화해요','학생을 믿어줘요','청소를 함께 해요']},
+];
+const DISLIKED=[
+  {cat:'📚 수업 방식',items:['설명이 너무 어려워요','수업이 지루해요','숙제가 너무 많아요','발표를 너무 자주 시켜요','특정 애만 칭찬해요','너무 빨리 넘어가요','필기가 너무 많아요','설명 시간이 길어요']},
+  {cat:'🏫 학급 운영',items:['규칙이 너무 많아요','너무 조용히 하래요','야단을 많이 쳐요','내 말을 안 들을 때 있어요','너무 오래 앉아있어요','불공평할 때 있어요','화가 났을 때 무서워요','청소를 너무 자주 시켜요']},
+];
+
+const SUBJECTS=[
+  {icon:'📖',name:'국어'},{icon:'🔢',name:'수학'},{icon:'🌏',name:'사회'},
+  {icon:'🔬',name:'과학'},{icon:'🗺️',name:'영어'},{icon:'⚽',name:'체육'},
+  {icon:'🎵',name:'음악'},{icon:'🎨',name:'미술'},{icon:'🌱',name:'도덕'},
+  {icon:'🪴',name:'실과'},{icon:'🖥️',name:'컴퓨터'},
+];
+const SUBJ_COLORS=['#60a5fa','#f97316','#22c55e','#a78bfa','#fb7185','#fbbf24','#34d399','#f472b6','#4ade80','#38bdf8','#c084fc'];
+
+const CLASS_STYLES=[
+  {cat:'💡 수업 방식',items:['선생님 설명 위주','모둠 토론','개인 탐구','발표 수업','영상 시청','실험·탐구','퀴즈·게임','역할극','현장 체험']},
+  {cat:'🎨 활동 형태',items:['그림·만들기','글쓰기·독서','노래·음악','체육·움직임','ICT·컴퓨터','이야기 나누기','프로젝트 학습','놀이 수학']},
+];
+
+const ACTIVITIES=[
+  {icon:'🧩',name:'복습 퀴즈 활동'},
+  {icon:'🎮',name:'교실 놀이'},
+  {icon:'📒',name:'공책 쓰기'},
+  {icon:'🗓️',name:'달력 글쓰기'},
+  {icon:'📚',name:'아침 책읽기'},
+  {icon:'🧮',name:'계산법 연습'},
+];
+
+const MGMT_GOOD=[{cat:'😊 현재 좋은 점',items:['규칙이 명확해요','자치 활동이 있어요','칭찬이 자주 있어요','모둠 활동이 활발해요','친구와 사이가 좋아요','선생님이 공평해요','자유로운 분위기예요','정돈이 잘 돼 있어요']}];
+const MGMT_WANT=[{cat:'🌱 이런 것 해줬으면',items:['모둠 점수제','개인 칭찬 스티커','학급 행사·파티','자유 주제 발표','학급 회의 더 자주','쉬는 시간 늘려요','독서 시간 늘려요','학급 규칙 함께 정해요']}];
+
+/* ═══ STATE ═══ */
+const STEPS=['name','q','pick','subject','classstyle','actrate','mgmt','msg'];
+let step='name',qIdx=0;
+let answers=Array(QS.length).fill(0);
+let sName='익명';
+let liked=new Set(),disliked=new Set(),pickTab='good';
+let selSubjects=new Set(),selStyles=new Set();
+let actRatings=Array(ACTIVITIES.length).fill(0);
+let mgmtRating=0,mgmtGood=new Set(),mgmtWant=new Set(),mgmtIdea='';
+let adTimer=null,chartMap={};
+let activeTab='overview';
+
+/* ═══ UTILS ═══ */
+const $=id=>document.getElementById(id);
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{responses:[]}}catch{return{responses:[]}}}
+function saveData(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function scoreColor(s){if(s>=4.5)return'#22c55e';if(s>=3.5)return'#84cc16';if(s>=2.5)return'#eab308';if(s>=1.5)return'#f97316';return'#ef4444'}
+
+/* ═══ NAV ═══ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $('p-'+id).classList.add('active');
+  if(id==='login'){$('pw-input').value='';$('login-err').style.display='none'}
+  if(id==='dash')renderDash();
+}
+
+/* ═══ SURVEY ═══ */
+function beginSurvey(){
+  step='name';qIdx=0;
+  answers=Array(QS.length).fill(0);sName='익명';
+  liked=new Set();disliked=new Set();pickTab='good';
+  selSubjects=new Set();selStyles=new Set();
+  actRatings=Array(ACTIVITIES.length).fill(0);
+  mgmtRating=0;mgmtGood=new Set();mgmtWant=new Set();mgmtIdea='';
+  clearTimeout(adTimer);showPage('survey');render();
+}
+
+function progPct(){
+  if(step==='name')return 2;
+  if(step==='q')return Math.round(10+(qIdx+1)/QS.length*20);
+  const i=STEPS.indexOf(step);
+  return Math.round(i/STEPS.length*100);
+}
+
+function render(){
+  const c=$('survey-card');if(!c)return;
+  const p=progPct();
+  const stepLabel={name:'시작',q:'관계 질문',pick:'좋아요/싫어요',subject:'과목 강조',classstyle:'수업 방향',actrate:'활동 평점',mgmt:'학급 의견',msg:'마지막'}[step];
+  const hdr=`<div class="prog-info"><span class="prog-label">${stepLabel}</span><span class="prog-label">${p}%</span></div><div class="prog-track"><div class="prog-fill" style="width:${p}%"></div></div>`;
+  const screens={name:screenName,q:screenQ,pick:screenPick,subject:screenSubject,classstyle:screenClassStyle,actrate:screenActRate,mgmt:screenMgmt,msg:screenMsg};
+  c.innerHTML=hdr+(screens[step]||screenMsg)();
+}
+
+const STUDENTS=['구나율','안태은','김지후','정은지','김서아','방지영','안도현','김윤하','구연재','정재석','노창현','강태윤','손예은','이경환','박지호','안준후','우민서','증하준','지소윤'];
+
+function screenName(){
+  const btns=STUDENTS.map(n=>`<button class="name-btn${sName===n?' sel':''}" onclick="pickName('${n}')">${n}</button>`).join('');
+  return`<div style="text-align:center">
+    <div style="font-size:58px;margin-bottom:12px">👋</div>
+    <h2 style="font-size:22px;font-weight:800;color:#2d2d2d;margin-bottom:6px">내 이름을 골라주세요!</h2>
+    <p style="color:#888;line-height:1.7;margin-bottom:20px;font-size:14px">총 <strong style="color:#FF9A9E">8개 단계</strong>로 구성된 설문이에요.</p>
+    <div class="name-grid">${btns}</div>
+    <p class="privacy-note" style="margin-top:14px">🔒 응답은 선생님만 볼 수 있어요</p>
+    <button class="btn-nxt" style="width:100%;margin-top:4px" onclick="goStart()" ${sName==='익명'?'disabled':''}>
+      ${sName==='익명'?'이름을 골라주세요':'✅ '+sName+' · 시작하기 →'}
+    </button>
+  </div>`;
+}
+function pickName(n){sName=n;render();}
+
+function screenQ(){
+  const q=QS[qIdx],sel=answers[qIdx];
+  const rHTML=Array.from({length:5},(_,i)=>{
+    const v=i+1,on=sel===v;
+    return`<button class="rb" onclick="pickAns(${v})" style="border-color:${on?ECOLORS[i]:'#eee'};background:${on?ECOLORS[i]+'22':'white'}">
+      <span class="re">${EMOJIS[i]}</span>
+      <span class="rl" style="color:${on?ECOLORS[i]:'#c0c0c0'}">${ELABELS[i].replace('\n','<br>')}</span>
+    </button>`;
+  }).join('');
+  return`<div class="q-icon">${q.icon}</div>
+    <div class="q-dim">${q.dim} · ${qIdx+1}/${QS.length}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="rating-row">${rHTML}</div>
+    <div class="nav-row">
+      <button class="btn-prev" onclick="goBack()" ${qIdx===0?'disabled':''}>← 이전</button>
+      <button class="btn-nxt" onclick="goNext()" ${sel===0?'disabled':''}>다음 →</button>
+    </div>`;
+}
+
+function screenPick(){
+  const isG=pickTab==='good';
+  const list=isG?LIKED:DISLIKED,selSet=isG?liked:disliked;
+  const chips=list.map(g=>`<div class="chip-cat">${g.cat}</div><div class="chips">${
+    g.items.map(it=>`<button class="chip${selSet.has(it)?(isG?' sel-g':' sel-b'):''}" onclick="toggleChip('${esc(it)}')">  ${it}</button>`).join('')
+  }</div>`).join('');
+  return`<div style="font-size:38px;text-align:center;margin-bottom:6px">${isG?'👍':'👎'}</div>
+    <div style="font-size:18px;font-weight:800;color:#2d2d2d;text-align:center;margin-bottom:4px">수업·학급 운영에서</div>
+    <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:14px">해당하는 것을 모두 골라주세요 (여러 개 OK!)</div>
+    <div class="pick-tabs">
+      <button class="pick-tab good ${pickTab==='good'?'on':''}" onclick="switchPT('good')">👍 좋았던 것 (${liked.size})</button>
+      <button class="pick-tab bad ${pickTab==='bad'?'on':''}" onclick="switchPT('bad')">👎 아쉬운 것 (${disliked.size})</button>
+    </div>
+    <div style="max-height:290px;overflow-y:auto;padding-right:2px">${chips}</div>
+    <div class="nav-row" style="margin-top:14px">
+      <button class="btn-prev" onclick="goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="goNext()">다음 →</button>
+    </div>`;
+}
+
+function screenSubject(){
+  const chips=SUBJECTS.map(s=>`<button class="chip${selSubjects.has(s.name)?' sel-bl':''}" onclick="toggleSubj('${s.name}')">${s.icon} ${s.name}</button>`).join('');
+  return`<div style="font-size:38px;text-align:center;margin-bottom:6px">📚</div>
+    <div style="font-size:18px;font-weight:800;color:#2d2d2d;text-align:center;margin-bottom:4px">어떤 과목을 더 강조했으면 좋겠어요?</div>
+    <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:18px">더 열심히 배우고 싶은 과목을 골라주세요 (여러 개 OK)</div>
+    <div class="chips" style="justify-content:center;gap:8px">${chips}</div>
+    <div class="nav-row" style="margin-top:20px">
+      <button class="btn-prev" onclick="goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="goNext()">${selSubjects.size>0?selSubjects.size+'개 선택됨 · ':''} 다음 →</button>
+    </div>`;
+}
+
+function screenClassStyle(){
+  const chips=CLASS_STYLES.map(g=>`<div class="chip-cat">${g.cat}</div><div class="chips">${
+    g.items.map(it=>`<button class="chip${selStyles.has(it)?' sel-p':''}" onclick="toggleStyle('${esc(it)}')">${it}</button>`).join('')
+  }</div>`).join('');
+  return`<div style="font-size:38px;text-align:center;margin-bottom:6px">🎯</div>
+    <div style="font-size:18px;font-weight:800;color:#2d2d2d;text-align:center;margin-bottom:4px">어떤 방식으로 수업하면 좋을까요?</div>
+    <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:16px">좋아하는 수업·활동 방식을 모두 골라주세요!</div>
+    <div style="max-height:290px;overflow-y:auto;padding-right:2px">${chips}</div>
+    <div class="nav-row" style="margin-top:14px">
+      <button class="btn-prev" onclick="goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="goNext()">${selStyles.size>0?selStyles.size+'개 · ':''} 다음 →</button>
+    </div>`;
+}
+
+function screenActRate(){
+  const items=ACTIVITIES.map((a,i)=>`<div class="act-item">
+    <div class="act-icon">${a.icon}</div>
+    <div style="flex:1"><div class="act-name">${a.name}</div>
+    <div class="stars" id="stars-${i}">${starsHTML(i)}</div></div>
+    <div id="score-${i}" style="font-size:20px;font-weight:800;color:${actRatings[i]?'#fbbf24':'#e0e0e0'};min-width:24px;text-align:right">${actRatings[i]||'?'}</div>
+  </div>`).join('');
+  const rated=actRatings.filter(v=>v>0).length;
+  return`<div style="font-size:38px;text-align:center;margin-bottom:6px">⭐</div>
+    <div style="font-size:18px;font-weight:800;color:#2d2d2d;text-align:center;margin-bottom:4px">지금까지 한 활동에 별점을!</div>
+    <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:18px">각 활동이 얼마나 좋았는지 별점으로 알려주세요 ⭐</div>
+    ${items}
+    <div class="nav-row" style="margin-top:14px">
+      <button class="btn-prev" onclick="goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="goNext()">${rated}/${ACTIVITIES.length}개 · 다음 →</button>
+    </div>`;
+}
+function starsHTML(ai){
+  return Array.from({length:5},(_,si)=>`<span class="star${actRatings[ai]>si?' on':''}" onclick="setAct(${ai},${si+1})">⭐</span>`).join('');
+}
+function setAct(ai,val){
+  actRatings[ai]=val;
+  const sw=$('stars-'+ai);if(sw)sw.innerHTML=starsHTML(ai);
+  const sc=$('score-'+ai);if(sc){sc.textContent=val;sc.style.color='#fbbf24';}
+}
+
+function screenMgmt(){
+  const s5=Array.from({length:5},(_,i)=>`<span class="star${mgmtRating>i?' on':''}" style="font-size:30px" onclick="setMgmtR(${i+1})">⭐</span>`).join('');
+  const goodChips=MGMT_GOOD.map(g=>`<div class="chip-cat">${g.cat}</div><div class="chips">${
+    g.items.map(it=>`<button class="chip${mgmtGood.has(it)?' sel-g':''}" onclick="toggleMG('${esc(it)}')">${it}</button>`).join('')
+  }</div>`).join('');
+  const wantChips=MGMT_WANT.map(g=>`<div class="chip-cat">${g.cat}</div><div class="chips">${
+    g.items.map(it=>`<button class="chip${mgmtWant.has(it)?' sel-p':''}" onclick="toggleMW('${esc(it)}')">${it}</button>`).join('')
+  }</div>`).join('');
+  return`<div style="font-size:38px;text-align:center;margin-bottom:6px">🏫</div>
+    <div style="font-size:18px;font-weight:800;color:#2d2d2d;text-align:center;margin-bottom:4px">학급 운영에 대한 의견을!</div>
+    <div style="font-size:13px;color:#aaa;text-align:center;margin-bottom:16px">우리 반 운영 전반에 대한 생각을 알려주세요</div>
+    <div style="text-align:center;margin-bottom:4px;font-size:13px;color:#888;font-weight:700">전체 만족도</div>
+    <div style="display:flex;justify-content:center;gap:6px;margin-bottom:4px">${s5}</div>
+    <div style="text-align:center;font-size:13px;color:#fbbf24;font-weight:700;margin-bottom:16px;min-height:18px">${mgmtRating?mgmtRating+'.0 / 5.0':''}</div>
+    <div style="max-height:220px;overflow-y:auto;padding-right:2px">${goodChips}${wantChips}</div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;color:#aaa;margin-bottom:6px;font-weight:700">💡 학급 운영 아이디어 자유롭게! (선택)</div>
+      <textarea id="idea-in" rows="3" class="txt-input" style="height:76px;resize:none" placeholder="예) 생일파티를 해주세요 / 모둠을 더 자주 바꿔요...">${mgmtIdea}</textarea>
+    </div>
+    <div class="nav-row" style="margin-top:10px">
+      <button class="btn-prev" onclick="saveMI();goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="saveMI();goNext()">다음 →</button>
+    </div>`;
+}
+function setMgmtR(v){mgmtRating=v;render();}
+function saveMI(){mgmtIdea=$('idea-in')?.value||'';}
+
+function screenMsg(){
+  return`<div style="text-align:center">
+    <div style="font-size:50px;margin-bottom:12px">💌</div>
+    <h2 style="font-size:21px;font-weight:800;color:#2d2d2d;margin-bottom:8px">마지막이에요!</h2>
+    <p style="color:#888;line-height:1.7;margin-bottom:14px;font-size:14px">선생님께 하고 싶은 말이 있나요?<br>선생님만 볼 수 있어요 (선택)</p>
+    <textarea id="msg-in" rows="4" class="txt-input" style="resize:none;height:96px" placeholder="선생님께 하고 싶은 말을 적어주세요..."></textarea>
+    <div class="nav-row" style="margin-top:12px">
+      <button class="btn-prev" onclick="goBack()">← 이전</button>
+      <button class="btn-nxt" onclick="doSubmit()" style="background:linear-gradient(135deg,#84fab0,#8fd3f4);color:#2d2d2d">제출하기 🌸</button>
+    </div>
+  </div>`;
+}
+
+/* ═══ ACTIONS ═══ */
+function esc(s){return s.replace(/'/g,"\\'")}
+function goStart(){if(sName==='익명')return;step='q';qIdx=0;render();}
+function pickAns(v){answers[qIdx]=v;render();clearTimeout(adTimer);adTimer=setTimeout(goNext,480);}
+function switchPT(t){pickTab=t;render();}
+function toggleChip(val){const s=pickTab==='good'?liked:disliked;s.has(val)?s.delete(val):s.add(val);render();}
+function toggleSubj(v){selSubjects.has(v)?selSubjects.delete(v):selSubjects.add(v);render();}
+function toggleStyle(v){selStyles.has(v)?selStyles.delete(v):selStyles.add(v);render();}
+function toggleMG(v){mgmtGood.has(v)?mgmtGood.delete(v):mgmtGood.add(v);render();}
+function toggleMW(v){mgmtWant.has(v)?mgmtWant.delete(v):mgmtWant.add(v);render();}
+
+function goNext(){
+  clearTimeout(adTimer);
+  if(step==='q'){if(answers[qIdx]===0)return;if(qIdx<QS.length-1){qIdx++;render();}else{step='pick';render();}return;}
+  const i=STEPS.indexOf(step);if(i<STEPS.length-1){step=STEPS[i+1];render();}
+}
+function goBack(){
+  clearTimeout(adTimer);
+  if(step==='q'){if(qIdx>0){qIdx--;render();}else{step='name';render();}return;}
+  const i=STEPS.indexOf(step);
+  if(i>0){step=STEPS[i-1];if(step==='q')qIdx=QS.length-1;render();}
+}
+function doSubmit(){
+  const msg=$('msg-in')?.value.trim()||'';
+  const d=loadData();
+  d.responses.push({id:Date.now(),name:sName,answers:[...answers],liked:[...liked],disliked:[...disliked],subjects:[...selSubjects],styles:[...selStyles],actRatings:[...actRatings],mgmtRating,mgmtGood:[...mgmtGood],mgmtWant:[...mgmtWant],mgmtIdea,message:msg,date:new Date().toLocaleDateString('ko-KR')});
+  saveData(d);showPage('done');
+}
+
+/* ═══ LOGIN ═══ */
+function doLogin(){
+  if($('pw-input').value===getPW())showPage('dash');
+  else{$('login-err').style.display='block';$('pw-input').value='';}
+}
+
+/* ═══ DASHBOARD ═══ */
+const TABS=[
+  {id:'overview',  label:'📊 전체 개요'},
+  {id:'relation',  label:'💛 관계 분석'},
+  {id:'feedback',  label:'👍👎 피드백'},
+  {id:'subjects',  label:'📚 과목·수업'},
+  {id:'activities',label:'⭐ 활동 평점'},
+  {id:'classmgmt', label:'🏫 학급경영'},
+  {id:'ai',        label:'🤖 AI 조언'},
+  {id:'messages',  label:'💌 메시지'},
+  {id:'roster',    label:'📋 개인 현황'},
+  {id:'settings',  label:'⚙️ 설정'},
+];
+
+function renderDash(){
+  Object.values(chartMap).forEach(c=>{try{c.destroy();}catch{}});chartMap={};
+  const {responses:rs}=loadData();
+  $('dash-sub').textContent=`총 ${rs.length}명 참여 · 창원 북성초등학교 5학년 1반`;
+  $('dash-tabs').innerHTML=TABS.map(t=>`<button class="dash-tab${activeTab===t.id?' on':''}" onclick="switchTab('${t.id}')">${t.label}</button>`).join('');
+  if(rs.length===0){$('dash-content').innerHTML='<div style="text-align:center;padding:80px 20px;color:#ccc"><div style="font-size:60px">📋</div><p style="font-size:16px;margin-top:16px">아직 참여한 학생이 없어요!</p></div>';return;}
+  $('dash-content').innerHTML=TABS.map(t=>`<div class="dash-tab-body${activeTab===t.id?' on':''}" id="tab-${t.id}">${buildTab(t.id,rs)}</div>`).join('');
+  setTimeout(()=>drawCharts(rs),80);
+}
+
+function switchTab(id){
+  activeTab=id;
+  Object.values(chartMap).forEach(c=>{try{c.destroy();}catch{}});chartMap={};
+  const {responses:rs}=loadData();
+  $('dash-tabs').innerHTML=TABS.map(t=>`<button class="dash-tab${activeTab===t.id?' on':''}" onclick="switchTab('${t.id}')">${t.label}</button>`).join('');
+  document.querySelectorAll('.dash-tab-body').forEach(b=>{b.classList.remove('on');if(b.id==='tab-'+id)b.classList.add('on');});
+  setTimeout(()=>drawCharts(rs),80);
+}
+
+/* helpers */
+function cntMap(arr){const m={};arr.forEach(k=>m[k]=(m[k]||0)+1);return m;}
+function sorted(m){return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+function barList(entries,total,color,limit=8){
+  if(!entries.length)return'<p style="color:#ddd;font-size:13px">아직 없어요</p>';
+  const max=entries[0][1];
+  return entries.slice(0,limit).map(([k,v])=>{
+    const w=max>0?(v/max*100).toFixed(1):0,p=total>0?Math.round(v/total*100):0;
+    return`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px"><span style="color:#444;font-weight:600">${k}</span><span style="color:#999;font-size:11px">${v}명 (${p}%)</span></div><div style="height:9px;background:#f5f5f5;border-radius:5px;overflow:hidden"><div style="width:${w}%;height:100%;background:${color};border-radius:5px"></div></div></div>`;
+  }).join('');
+}
+function tagCloud(entries,limit,colorFn){
+  if(!entries.length)return'';
+  const max=entries[0][1];
+  return'<div class="tag-cloud">'+entries.slice(0,limit).map(([k,v])=>{
+    const a=.3+(v/max)*.7,sz=12+Math.round((v/max)*7);
+    const {bg,fc}=colorFn(a);
+    return`<span style="background:${bg};color:${fc};font-size:${sz}px">${k} <span style="font-size:10px;opacity:.6">×${v}</span></span>`;
+  }).join('')+'</div>';
+}
+function scCard(val,lbl,color){return`<div class="sc"><div class="sc-val" style="color:${color}">${val}</div><div class="sc-lbl">${lbl}</div></div>`;}
+
+/* ── BUILD TABS ── */
+function buildTab(id,rs){
+  const qAvgs=QS.map((_,qi)=>rs.reduce((s,r)=>s+(r.answers[qi]||0),0)/rs.length);
+  const actAvgs=ACTIVITIES.map((_,ai)=>{const r2=rs.filter(r=>r.actRatings&&r.actRatings[ai]>0);return r2.length?r2.reduce((s,r)=>s+r.actRatings[ai],0)/r2.length:0;});
+  const overall=qAvgs.reduce((a,b)=>a+b,0)/qAvgs.length;
+
+  if(id==='overview')  return tabOverview(rs,qAvgs,actAvgs,overall);
+  if(id==='relation')  return tabRelation(rs,qAvgs);
+  if(id==='feedback')  return tabFeedback(rs);
+  if(id==='subjects')  return tabSubjects(rs);
+  if(id==='activities')return tabActivities(rs,actAvgs);
+  if(id==='classmgmt') return tabClassMgmt(rs);
+  if(id==='ai')        return tabAI(rs,qAvgs,actAvgs,overall);
+  if(id==='messages')  return tabMessages(rs);
+  if(id==='roster')    return tabRoster(rs);
+  if(id==='settings')  return tabSettings();
+  return '';
+}
+
+function tabOverview(rs,qAvgs,actAvgs,overall){
+  const mi=qAvgs.indexOf(Math.max(...qAvgs)),xi=qAvgs.indexOf(Math.min(...qAvgs));
+  const topAi=actAvgs.indexOf(Math.max(...actAvgs));
+  const mgmtRated=rs.filter(r=>r.mgmtRating>0);
+  const mgmtAvg=mgmtRated.length?mgmtRated.reduce((s,r)=>s+r.mgmtRating,0)/mgmtRated.length:0;
+
+  // Heat gauge for overall
+  function gaugeCard(val,max,label,icon,color){
+    const pct=max>0?(val/max*100):0;
+    const deg=Math.round(pct*1.8); // 0~180
+    return`<div class="gauge-card">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 120 70" style="width:100%;overflow:visible">
+          <path d="M10,65 A55,55 0 0,1 110,65" fill="none" stroke="#f0f0f0" stroke-width="12" stroke-linecap="round"/>
+          <path d="M10,65 A55,55 0 0,1 110,65" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="${pct*1.727} 999" style="transition:stroke-dasharray .6s ease"/>
+          <text x="60" y="62" text-anchor="middle" font-size="17" font-weight="800" fill="${color}" font-family="Noto Sans KR">${typeof val==='number'?val.toFixed(1):val}</text>
+          <text x="60" y="74" text-anchor="middle" font-size="8" fill="#bbb" font-family="Noto Sans KR">/ ${max}.0</text>
+        </svg>
+        <div class="gauge-icon">${icon}</div>
+      </div>
+      <div class="gauge-lbl">${label}</div>
+    </div>`;
+  }
+
+  // Relation heatmap
+  const heatRows=QS.map((q,qi)=>{
+    const avg=qAvgs[qi];
+    const fill=scoreColor(avg);
+    const pct=Math.round((avg/5)*100);
+    return`<div class="heat-row">
+      <span class="heat-icon">${q.icon}</span>
+      <span class="heat-lbl">${q.dim}</span>
+      <div class="heat-bar-wrap">
+        <div class="heat-bar" style="width:${pct}%;background:${fill}"></div>
+      </div>
+      <span class="heat-val" style="color:${fill}">${avg.toFixed(1)}</span>
+      <span class="heat-grade" style="background:${fill}22;color:${fill}">${avg>=4.5?'매우 좋음':avg>=3.5?'좋음':avg>=2.5?'보통':avg>=1.5?'주의':'위험'}</span>
+    </div>`;
+  }).join('');
+
+  // Activity mini rank
+  const actRanked=[...ACTIVITIES.map((a,i)=>({...a,avg:actAvgs[i]}))].sort((a,b)=>b.avg-a.avg);
+  const actMedals=['🥇','🥈','🥉','4','5','6'];
+  const actMini=actRanked.map((a,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:${i<actRanked.length-1?'1px solid #f8f8f8':'none'}">
+    <span style="font-size:15px;width:22px;text-align:center">${actMedals[i]}</span>
+    <span style="font-size:18px">${a.icon}</span>
+    <span style="flex:1;font-size:13px;font-weight:700;color:#2d2d2d">${a.name}</span>
+    <span style="font-size:18px;font-weight:800;color:${['#fbbf24','#9ca3af','#d97706','#60a5fa','#a78bfa','#34d399'][i]}">${a.avg>0?a.avg.toFixed(1):'–'}</span>
+    <span style="font-size:12px">${a.avg>0?'⭐'.repeat(Math.round(a.avg)):''}</span>
+  </div>`).join('');
+
+  return`
+  <div class="gauge-row">
+    ${gaugeCard(overall,5,'관계 마음 온도','💛',scoreColor(overall))}
+    ${gaugeCard(mgmtAvg,5,'학급 운영 만족도','🏫',scoreColor(mgmtAvg))}
+    ${gaugeCard(rs.length,19,'설문 참여율','👥','#7C83FD')}
+    ${gaugeCard(rs.filter(r=>r.mgmtIdea).length,rs.length,'아이디어 제출','💡','#f59e0b')}
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">🌡️ 관계 영역별 마음 온도</div>
+      ${heatRows}
+    </div>
+    <div class="card">
+      <div class="card-title">🕸️ 8가지 관계 레이더</div>
+      <div class="ch-wrap"><canvas id="c-radar"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">💛 마음지도 (친밀감 × 안전감)</div>
+      <div style="position:relative;height:260px"><canvas id="c-scatter"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⭐ 활동 평점 순위</div>
+      ${actMini}
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+      <div class="card-title" style="color:#2e7d32">💪 가장 좋은 관계 영역</div>
+      <div style="text-align:center;padding:4px 0"><div style="font-size:40px">${QS[mi].icon}</div><div style="font-size:16px;font-weight:800;color:#2e7d32;margin:6px 0">${QS[mi].dim}</div><div style="font-size:13px;color:#555;margin-bottom:8px">${QS[mi].text}</div><div style="font-size:28px;font-weight:800;color:#43a047">${Math.max(...qAvgs).toFixed(1)}<span style="font-size:13px">/5.0</span></div></div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+      <div class="card-title" style="color:#e65100">🌱 더 성장할 수 있는 영역</div>
+      <div style="text-align:center;padding:4px 0"><div style="font-size:40px">${QS[xi].icon}</div><div style="font-size:16px;font-weight:800;color:#e65100;margin:6px 0">${QS[xi].dim}</div><div style="font-size:13px;color:#555;margin-bottom:8px">${QS[xi].text}</div><div style="font-size:28px;font-weight:800;color:#fb8c00">${Math.min(...qAvgs).toFixed(1)}<span style="font-size:13px">/5.0</span></div></div>
+    </div>
+  </div>`;
+}
+
+function tabRelation(rs,qAvgs){
+  const distRows=QS.map((q,qi)=>{
+    const c=[0,0,0,0,0];rs.forEach(r=>c[(r.answers[qi]||1)-1]++);
+    const segs=c.map((cnt,ri)=>{const w=rs.length>0?(cnt/rs.length*100).toFixed(1):0;return w>0?`<div style="width:${w}%;background:${ECOLORS[ri]};height:100%"></div>`:''}).join('');
+    return`<div class="dist-row"><div class="dist-lbl">${q.icon} ${q.dim}</div><div class="dist-bar">${segs}</div><div class="dist-avg" style="color:${scoreColor(qAvgs[qi])}">${qAvgs[qi].toFixed(1)}</div></div>`;
+  }).join('');
+  return`<div class="card"><div class="card-title">📊 8가지 관계 분포</div>${distRows}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${EMOJIS.map((e,i)=>`<span style="font-size:11px;color:#aaa">${e} ${ELABELS[i].replace('\n',' ')}</span>`).join('')}</div></div>`;
+}
+
+function tabFeedback(rs){
+  const le=sorted(cntMap(rs.flatMap(r=>r.liked||[]))),de=sorted(cntMap(rs.flatMap(r=>r.disliked||[])));
+  return`<div class="grid2">
+    <div class="card" style="border-top:4px solid #4ade80"><div class="card-title">👍 좋았던 것 TOP</div>${barList(le,rs.length,'#4ade80')}${tagCloud(le,12,a=>({bg:`rgba(74,222,128,${a})`,fc:'#14532d'}))}</div>
+    <div class="card" style="border-top:4px solid #fb7185"><div class="card-title">👎 아쉬웠던 것 TOP</div>${barList(de,rs.length,'#fb7185')}${tagCloud(de,12,a=>({bg:`rgba(251,113,133,${a})`,fc:'#881337'}))}</div>
+  </div>`;
+}
+
+function tabSubjects(rs){
+  const sc2=cntMap(rs.flatMap(r=>r.subjects||[]));
+  const st=cntMap(rs.flatMap(r=>r.styles||[]));
+  const se=sorted(sc2),ste=sorted(st);
+  const maxSc=se.length?se[0][1]:1;
+  const subjBars=SUBJECTS.map((s,i)=>{
+    const v=sc2[s.name]||0;const w=maxSc>0?(v/maxSc*100).toFixed(1):0;
+    return`<div class="subj-row"><div class="subj-icon">${s.icon}</div><div class="subj-lbl">${s.name}</div><div class="subj-bar-wrap"><div class="subj-bar" style="width:${w}%;background:${SUBJ_COLORS[i]}"></div></div><div class="subj-cnt">${v}명</div></div>`;
+  }).sort(()=>0).join('');
+  const sortedSubjBars=SUBJECTS.map((s,i)=>({s,i,v:sc2[s.name]||0})).sort((a,b)=>b.v-a.v).map(({s,i})=>{
+    const v=sc2[s.name]||0;const w=maxSc>0?(v/maxSc*100).toFixed(1):0;
+    return`<div class="subj-row"><div class="subj-icon">${s.icon}</div><div class="subj-lbl">${s.name}</div><div class="subj-bar-wrap"><div class="subj-bar" style="width:${w}%;background:${SUBJ_COLORS[i]}"></div></div><div class="subj-cnt">${v}명</div></div>`;
+  }).join('');
+  const styleCloud=ste.length?'<div class="tag-cloud">'+ste.slice(0,12).map(([k,v])=>{const a=.3+(v/(ste[0][1]||1))*.7;return`<span style="background:rgba(167,139,250,${a});color:#4c1d95;font-size:${12+Math.round(v/(ste[0][1]||1)*7)}px;border-radius:50px;padding:5px 12px;font-weight:700">${k} <span style="font-size:10px;opacity:.6">×${v}</span></span>`}).join('')+'</div>':'';
+  return`<div class="grid2">
+    <div class="card"><div class="card-title">📚 강조하고 싶은 과목</div><div class="card-sub">더 배우고 싶다고 선택한 과목 (복수 선택)</div><div class="ch-wrap" style="height:210px"><canvas id="c-subj"></canvas></div><div style="margin-top:12px">${sortedSubjBars}</div></div>
+    <div class="card"><div class="card-title">🎯 선호하는 수업·활동 방식</div><div class="card-sub">학생들이 원하는 수업 방향</div>${barList(ste,rs.length,'#a78bfa',15)}${styleCloud}</div>
+  </div>`;
+}
+
+function tabActivities(rs,actAvgs){
+  const ranked=[...ACTIVITIES.map((a,i)=>({...a,avg:actAvgs[i],idx:i}))].sort((a,b)=>b.avg-a.avg);
+  const medals=['🥇','🥈','🥉','4위','5위','6위'];
+  const bcolors=['#fbbf24','#9ca3af','#d97706','#60a5fa','#a78bfa','#34d399'];
+  const maxA=ranked[0]?.avg||5;
+  const rankItems=ranked.map((a,ri)=>`<div class="rank-item">
+    <div class="rank-num">${medals[ri]}</div>
+    <div class="rank-icon">${a.icon}</div>
+    <div style="flex:1"><div class="rank-name">${a.name}</div><div class="rank-bar-wrap"><div class="rank-bar" style="width:${maxA>0?(a.avg/maxA*100).toFixed(0):0}%;background:${bcolors[ri]}"></div></div></div>
+    <div style="text-align:right"><div style="font-size:22px;font-weight:800;color:${bcolors[ri]}">${a.avg.toFixed(1)}</div><div style="font-size:13px">${'⭐'.repeat(Math.round(a.avg))}${'☆'.repeat(5-Math.round(a.avg))}</div></div>
+  </div>`).join('');
+  const distRows=ranked.map(a=>{
+    const c=[0,0,0,0,0];rs.forEach(r=>{if(r.actRatings&&r.actRatings[a.idx]>0)c[r.actRatings[a.idx]-1]++;});
+    const t=c.reduce((s,x)=>s+x,0);
+    const segs=c.map((cnt,ri)=>{const w=t>0?(cnt/t*100).toFixed(1):0;return w>0?`<div style="width:${w}%;background:${ECOLORS[ri]};height:100%"></div>`:''}).join('');
+    return`<div class="dist-row"><div class="dist-lbl" style="width:115px">${a.icon} ${a.name}</div><div class="dist-bar">${segs}</div><div class="dist-avg" style="color:${scoreColor(a.avg)}">${a.avg>0?a.avg.toFixed(1):'–'}</div></div>`;
+  }).join('');
+  return`<div class="grid2">
+    <div class="card"><div class="card-title">🏆 활동 평점 순위</div>${rankItems}</div>
+    <div class="card"><div class="card-title">📊 활동별 응답 분포</div>${distRows}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${['⭐1점','⭐⭐2점','⭐⭐⭐3점','⭐⭐⭐⭐4점','⭐⭐⭐⭐⭐5점'].map((e,i)=>`<span style="font-size:11px;color:${ECOLORS[i]}">${e}</span>`).join('')}</div></div>
+  </div>
+  <div class="card"><div class="card-title">📈 활동 평균 비교 차트</div><div class="ch-wrap" style="height:230px"><canvas id="c-act-compare"></canvas></div></div>`;
+}
+
+function tabClassMgmt(rs){
+  const rated=rs.filter(r=>r.mgmtRating>0);
+  const avg=rated.length?rated.reduce((s,r)=>s+r.mgmtRating,0)/rated.length:0;
+  const ge=sorted(cntMap(rs.flatMap(r=>r.mgmtGood||[]))),we=sorted(cntMap(rs.flatMap(r=>r.mgmtWant||[])));
+  const ideas=rs.filter(r=>r.mgmtIdea);
+  const distC=[0,0,0,0,0];rated.forEach(r=>distC[r.mgmtRating-1]++);
+  const distSegs=distC.map((cnt,i)=>{const w=rated.length?(cnt/rated.length*100).toFixed(1):0;return w>0?`<div style="width:${w}%;background:${ECOLORS[i]};height:100%"></div>`:''}).join('');
+  const ideaCards=ideas.length?ideas.map(r=>`<div class="idea-item"><div class="idea-author">💡 ${r.name} · ${r.date}</div><div class="idea-txt">${r.mgmtIdea}</div></div>`).join(''):'<p style="color:#ddd;font-size:13px;padding:10px">아직 없어요</p>';
+  const wantCloud=we.length?'<div class="tag-cloud">'+we.slice(0,10).map(([k,v])=>{const a=.3+(v/(we[0][1]||1))*.7;return`<span style="background:rgba(167,139,250,${a});color:#4c1d95;font-size:${12+Math.round(v/(we[0][1]||1)*7)}px;border-radius:50px;padding:5px 11px;font-weight:700">${k} <span style="font-size:10px;opacity:.6">×${v}</span></span>`}).join('')+'</div>':'';
+  return`<div class="grid3">${scCard(avg.toFixed(1)+'/5','학급 운영 만족도',scoreColor(avg))}${scCard(rated.length,'평가 참여','#7C83FD')}${scCard(ideas.length,'제출된 아이디어','#f59e0b')}</div>
+  <div class="card"><div class="card-title">📊 학급 운영 만족도 분포</div><div class="dist-row"><div class="dist-lbl">만족도</div><div class="dist-bar">${distSegs}</div><div class="dist-avg" style="color:${scoreColor(avg)}">${avg.toFixed(1)}</div></div><div style="text-align:center;font-size:22px;margin-top:12px">${'⭐'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-title">😊 현재 좋은 점</div>${barList(ge,rs.length,'#4ade80')}${tagCloud(ge,10,a=>({bg:`rgba(74,222,128,${a})`,fc:'#14532d'}))}</div>
+    <div class="card"><div class="card-title">🌱 학생들이 원하는 것</div>${barList(we,rs.length,'#a78bfa')}${wantCloud}</div>
+  </div>
+  <div class="card"><div class="card-title">💡 학생들의 아이디어 (${ideas.length}개)</div>${ideaCards}</div>`;
+}
+
+function tabMessages(rs){
+  const msgs=rs.filter(r=>r.message);
+  const mc=msgs.length?'<div class="msg-grid">'+msgs.map(r=>`<div class="msg-item" style="background:linear-gradient(135deg,#fff9c4,#ffe0b2)"><div class="msg-author">✏️ ${r.name} · ${r.date}</div><div class="msg-txt">${r.message}</div></div>`).join('')+'</div>':'<p style="color:#ddd;text-align:center;padding:40px">아직 메시지가 없어요</p>';
+  return`<div class="card"><div class="card-title">💌 학생들의 메시지 (${msgs.length}개)</div>${mc}</div>`;
+}
+
+function tabRoster(rs){
+  const thQ=QS.map(q=>`<th>${q.icon}<br>${q.dim}</th>`).join('');
+  const rows=rs.map(r=>{
+    const avg=r.answers.reduce((a,b)=>a+b,0)/r.answers.length;
+    const ar=r.actRatings||[];const arR=ar.filter(v=>v>0);
+    const aAvg=arR.length?arR.reduce((s,v)=>s+v,0)/arR.length:0;
+    return`<tr><td>${r.name}</td>${r.answers.map((a,i)=>`<td style="font-size:13px;color:${ECOLORS[(a||1)-1]}">${EMOJIS[(a||1)-1]}</td>`).join('')}<td style="font-weight:800;color:${scoreColor(avg)}">${avg.toFixed(1)}</td><td>${r.mgmtRating?'⭐'.repeat(r.mgmtRating):'-'}</td><td style="font-weight:700;color:#667eea">${aAvg>0?aAvg.toFixed(1):'-'}</td></tr>`;
+  }).join('');
+  return`<div class="card"><div class="card-title">📋 개인별 전체 응답</div><div class="tbl-wrap"><table><thead><tr><th style="text-align:left">이름</th>${thQ}<th>관계평균</th><th>학급만족</th><th>활동평점</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ═══ RESET ═══ */
+function doReset(){if(confirm('모든 데이터를 삭제할까요?\n이 작업은 되돌릴 수 없어요!')){localStorage.removeItem(KEY);renderDash();}}
+function drawCharts(rs){
+  const qAvgs=QS.map((_,qi)=>rs.reduce((s,r)=>s+(r.answers[qi]||0),0)/rs.length);
+  const actAvgs=ACTIVITIES.map((_,ai)=>{const r2=rs.filter(r=>r.actRatings&&r.actRatings[ai]>0);return r2.length?r2.reduce((s,r)=>s+r.actRatings[ai],0)/r2.length:0;});
+  const subjCnt=SUBJECTS.map(s=>cntMap(rs.flatMap(r=>r.subjects||[]))[s.name]||0);
+
+  if($('c-radar'))mkRadar(qAvgs);
+  if($('c-scatter'))mkScatter(rs,qAvgs);
+  if($('c-act-bar'))mkActBar(actAvgs,'c-act-bar');
+  if($('c-act-compare'))mkActBar(actAvgs,'c-act-compare');
+  if($('c-subj'))mkSubj(subjCnt);
+}
+
+function mkRadar(qAvgs){
+  const ctx=$('c-radar').getContext('2d');
+  chartMap.radar=new Chart(ctx,{type:'radar',data:{labels:QS.map(q=>q.dim),datasets:[{data:qAvgs.map(v=>+v.toFixed(2)),backgroundColor:'rgba(255,154,158,.2)',borderColor:'#FF9A9E',borderWidth:2.5,pointBackgroundColor:'#FF9A9E',pointRadius:5}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,font:{size:9}},pointLabels:{font:{size:10}}}},plugins:{legend:{display:false}}}});
+}
+
+function mkScatter(rs,qAvgs){
+  const ctx=$('c-scatter').getContext('2d');
+  const pts=rs.map(r=>({x:(r.answers[1]+r.answers[7])/2,y:(r.answers[0]+r.answers[2])/2,name:r.name,avg:r.answers.reduce((a,b)=>a+b,0)/r.answers.length}));
+  chartMap.scatter=new Chart(ctx,{type:'scatter',data:{datasets:[{data:pts,backgroundColor:pts.map(p=>scoreColor(p.avg)+'bb'),borderColor:pts.map(p=>scoreColor(p.avg)),borderWidth:2,pointRadius:10,pointHoverRadius:14}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{min:.5,max:5.5,ticks:{display:false},title:{display:true,text:'← 덜 친함 | 친밀감 | 매우 친함 →',font:{size:10}}},y:{min:.5,max:5.5,ticks:{display:false},title:{display:true,text:'심리적 안전감 ↑',font:{size:10}}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const p=pts[c.dataIndex];return[p.name,'친밀감 '+p.x.toFixed(1),'안전감 '+p.y.toFixed(1)];}}}}},plugins:[{id:'ql',afterDraw(ch){const cx=ch.ctx,a=ch.chartArea,mx=(a.left+a.right)/2,my=(a.top+a.bottom)/2;cx.save();cx.strokeStyle='rgba(180,180,180,.3)';cx.setLineDash([5,4]);cx.lineWidth=1;cx.beginPath();cx.moveTo(mx,a.top);cx.lineTo(mx,a.bottom);cx.stroke();cx.beginPath();cx.moveTo(a.left,my);cx.lineTo(a.right,my);cx.stroke();cx.setLineDash([]);cx.font='10px Noto Sans KR';cx.fillStyle='rgba(120,120,120,.5)';cx.textAlign='center';cx.fillText('🌱 성장필요',(a.left+mx)/2,my-8);cx.fillText('📚 학업관계',(a.left+mx)/2,my+16);cx.fillText('🌸 따뜻한 관계',(mx+a.right)/2,my-8);cx.fillText('🎈 명랑한 관계',(mx+a.right)/2,my+16);cx.font='bold 10px Noto Sans KR';cx.fillStyle='#444';pts.forEach((p,i)=>{const m=ch.getDatasetMeta(0);if(m.data&&m.data[i]){const pt=m.data[i];cx.fillText(p.name.substring(0,3),pt.x,pt.y-14);}});cx.restore();}}]});
+}
+
+function mkActBar(actAvgs,canvasId){
+  const ctx=$(canvasId)?.getContext('2d');if(!ctx)return;
+  const sorted2=[...ACTIVITIES.map((a,i)=>({name:a.name,icon:a.icon,avg:actAvgs[i]}))].sort((a,b)=>b.avg-a.avg);
+  const k='act_'+canvasId;
+  chartMap[k]=new Chart(ctx,{type:'bar',data:{labels:sorted2.map(a=>a.icon+' '+a.name),datasets:[{data:sorted2.map(a=>+a.avg.toFixed(2)),backgroundColor:['#fbbf24cc','#9ca3afcc','#d97706cc','#60a5facc','#a78bfacc','#34d399cc'],borderColor:['#fbbf24','#9ca3af','#d97706','#60a5fa','#a78bfa','#34d399'],borderWidth:2,borderRadius:8}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{min:0,max:5,ticks:{stepSize:1}},y:{ticks:{font:{size:12}}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.toFixed(1)} / 5.0`}}}}});
+}
+
+function mkSubj(subjCnt){
+  const ctx=$('c-subj')?.getContext('2d');if(!ctx)return;
+  chartMap.subj=new Chart(ctx,{type:'doughnut',data:{labels:SUBJECTS.map(s=>s.icon+' '+s.name),datasets:[{data:subjCnt,backgroundColor:SUBJ_COLORS.map(c=>c+'cc'),borderColor:SUBJ_COLORS,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:12}}}}});
+}
+
+/* ── TAB: AI ADVICE ── */
+function tabAI(rs,qAvgs,actAvgs,overall){
+  return`<div class="card" id="ai-card">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div style="font-size:48px">🤖</div>
+      <div>
+        <div class="card-title" style="margin-bottom:4px">AI 선생님 조언 리포트</div>
+        <div style="font-size:13px;color:#aaa">설문 결과를 분석해서 맞춤 조언을 드려요</div>
+      </div>
+    </div>
+    <div id="ai-summary" style="background:#f8f9ff;border-radius:14px;padding:18px;margin-bottom:18px;font-size:13px;color:#555;line-height:1.7">
+      <strong style="color:#667eea">📋 현재 결과 요약</strong><br>
+      ${makeSummaryText(rs,qAvgs,actAvgs,overall)}
+    </div>
+    <div id="ai-result" style="min-height:80px"></div>
+    <button id="ai-btn" class="ai-btn" onclick="runAI()">✨ AI 조언 받기</button>
+  </div>`;
+}
+
+function makeSummaryText(rs,qAvgs,actAvgs,overall){
+  const qLines=QS.map((q,i)=>`${q.dim}: ${qAvgs[i].toFixed(2)}`).join(', ');
+  const actLines=ACTIVITIES.map((a,i)=>`${a.name}: ${actAvgs[i].toFixed(2)}`).join(', ');
+  const topLiked=sorted(cntMap(rs.flatMap(r=>r.liked||[]))).slice(0,3).map(([k])=>k).join(', ');
+  const topDisliked=sorted(cntMap(rs.flatMap(r=>r.disliked||[]))).slice(0,3).map(([k])=>k).join(', ');
+  const topSubjects=sorted(cntMap(rs.flatMap(r=>r.subjects||[]))).slice(0,3).map(([k])=>k).join(', ');
+  const topStyles=sorted(cntMap(rs.flatMap(r=>r.styles||[]))).slice(0,3).map(([k])=>k).join(', ');
+  const ideas=rs.filter(r=>r.mgmtIdea).map(r=>r.mgmtIdea).join(' / ');
+  const mgmtRated=rs.filter(r=>r.mgmtRating>0);
+  const mgmtAvg=mgmtRated.length?mgmtRated.reduce((s,r)=>s+r.mgmtRating,0)/mgmtRated.length:0;
+  return`참여: ${rs.length}명 · 관계 종합: ${overall.toFixed(2)}/5 · 학급운영: ${mgmtAvg.toFixed(2)}/5<br>
+    관계영역: ${qLines}<br>활동평점: ${actLines}<br>
+    좋았던 것 TOP3: ${topLiked||'없음'} · 아쉬운 것 TOP3: ${topDisliked||'없음'}<br>
+    강조 원하는 과목: ${topSubjects||'없음'} · 선호 수업방식: ${topStyles||'없음'}<br>
+    학생 아이디어: ${ideas||'없음'}`;
+}
+
+async function runAI(){
+  const btn=$('ai-btn'), res=$('ai-result');
+  if(!btn||!res)return;
+  btn.disabled=true; btn.textContent='⏳ 분석 중...';
+  res.innerHTML=`<div class="ai-loading"><div class="ai-spinner"></div><p>설문 데이터를 분석하고 있어요...</p></div>`;
+  const {responses:rs}=loadData();
+  const qAvgs=QS.map((_,qi)=>rs.reduce((s,r)=>s+(r.answers[qi]||0),0)/rs.length);
+  const actAvgs=ACTIVITIES.map((_,ai)=>{const r2=rs.filter(r=>r.actRatings&&r.actRatings[ai]>0);return r2.length?r2.reduce((s,r)=>s+r.actRatings[ai],0)/r2.length:0;});
+  const overall=qAvgs.reduce((a,b)=>a+b,0)/qAvgs.length;
+  const mgmtRated=rs.filter(r=>r.mgmtRating>0);
+  const mgmtAvg=mgmtRated.length?mgmtRated.reduce((s,r)=>s+r.mgmtRating,0)/mgmtRated.length:0;
+  const topLiked=sorted(cntMap(rs.flatMap(r=>r.liked||[]))).slice(0,5).map(([k,v])=>`${k}(${v}명)`).join(', ');
+  const topDisliked=sorted(cntMap(rs.flatMap(r=>r.disliked||[]))).slice(0,5).map(([k,v])=>`${k}(${v}명)`).join(', ');
+  const topSubjects=sorted(cntMap(rs.flatMap(r=>r.subjects||[]))).slice(0,4).map(([k,v])=>`${k}(${v}명)`).join(', ');
+  const topStyles=sorted(cntMap(rs.flatMap(r=>r.styles||[]))).slice(0,4).map(([k,v])=>`${k}(${v}명)`).join(', ');
+  const topMgmtWant=sorted(cntMap(rs.flatMap(r=>r.mgmtWant||[]))).slice(0,4).map(([k,v])=>`${k}(${v}명)`).join(', ');
+  const ideas=rs.filter(r=>r.mgmtIdea).map(r=>`"${r.mgmtIdea}"`).slice(0,5).join(', ');
+  const messages=rs.filter(r=>r.message).map(r=>`"${r.message}"`).slice(0,5).join(', ');
+  const prompt=`당신은 초등학교 담임선생님을 돕는 교육 전문가입니다. 창원 북성초등학교 5학년 1반 (19명) 학생들의 선생님 마음지도 설문 결과를 분석해 주세요.
+
+[설문 결과 데이터]
+- 총 참여: ${rs.length}명
+- 관계 종합 평균: ${overall.toFixed(2)}/5.0
+- 학급 운영 만족도: ${mgmtAvg.toFixed(2)}/5.0
+
+관계 영역별 점수:
+${QS.map((q,i)=>`- ${q.dim}: ${qAvgs[i].toFixed(2)}/5.0`).join('\n')}
+
+활동별 평점:
+${ACTIVITIES.map((a,i)=>`- ${a.name}: ${actAvgs[i].toFixed(2)}/5.0`).join('\n')}
+
+- 학생들이 좋았던 것 TOP5: ${topLiked||'없음'}
+- 학생들이 아쉬웠던 것 TOP5: ${topDisliked||'없음'}
+- 강조하고 싶은 과목: ${topSubjects||'없음'}
+- 선호하는 수업방식: ${topStyles||'없음'}
+- 학급경영에서 원하는 것 TOP4: ${topMgmtWant||'없음'}
+- 학생 아이디어: ${ideas||'없음'}
+- 학생 메시지: ${messages||'없음'}
+
+위 데이터를 바탕으로 다음 4가지를 구체적으로 분석해 주세요. 각 항목은 이모지로 시작하고 소제목을 붙여주세요. 친근하고 따뜻한 말투로, 실천 가능한 조언을 주세요.
+
+1. 🌟 강점 분석 — 선생님이 잘 하고 있는 점 3가지
+2. 🌱 성장 포인트 — 개선이 필요한 부분과 구체적 실천 방법 3가지
+3. 📚 수업 개선 제안 — 학생 선호를 반영한 수업·활동 방향 제안
+4. 🏫 학급경영 제안 — 학생 아이디어와 요구를 반영한 학급 운영 전략
+
+각 항목은 3~5문장으로 써주세요.`;
+
+  try{
+    const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]})});
+    const data=await response.json();
+    const text=data.content?.map(b=>b.text||'').join('')||'응답을 받지 못했어요.';
+    res.innerHTML=`<div class="ai-output">${formatAIText(text)}</div>`;
+    btn.textContent='🔄 다시 분석하기'; btn.disabled=false;
+  }catch(e){
+    res.innerHTML=`<div style="color:#e53e3e;padding:16px;background:#fff5f5;border-radius:12px;font-size:13px">⚠️ 오류가 발생했어요: ${e.message}</div>`;
+    btn.textContent='✨ AI 조언 받기'; btn.disabled=false;
+  }
+}
+
+function formatAIText(text){
+  return text
+    .split('\n').filter(l=>l.trim())
+    .map(l=>{
+      if(/^[1-4]\.|^[🌟🌱📚🏫]/.test(l.trim())){
+        return`<div class="ai-section-title">${l.trim()}</div>`;
+      }
+      return`<p style="margin:6px 0;line-height:1.75;color:#444;font-size:14px">${l.trim()}</p>`;
+    }).join('');
+}
+
+/* ── TAB: SETTINGS ── */
+function tabSettings(){
+  return`<div style="max-width:480px">
+    <div class="card">
+      <div class="card-title">🔐 비밀번호 변경</div>
+      <div style="font-size:13px;color:#aaa;margin-bottom:16px">현재 비밀번호 확인 후 새 비밀번호로 변경할 수 있어요</div>
+      <div style="margin-bottom:10px">
+        <label style="font-size:12px;font-weight:700;color:#888;display:block;margin-bottom:6px">현재 비밀번호</label>
+        <input type="password" id="pw-cur" class="txt-input" placeholder="현재 비밀번호">
+      </div>
+      <div style="margin-bottom:10px">
+        <label style="font-size:12px;font-weight:700;color:#888;display:block;margin-bottom:6px">새 비밀번호</label>
+        <input type="password" id="pw-new" class="txt-input" placeholder="새 비밀번호 (4자 이상)">
+      </div>
+      <div style="margin-bottom:18px">
+        <label style="font-size:12px;font-weight:700;color:#888;display:block;margin-bottom:6px">새 비밀번호 확인</label>
+        <input type="password" id="pw-new2" class="txt-input" placeholder="새 비밀번호 재입력">
+      </div>
+      <button onclick="changePW()" style="width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);border:none;border-radius:13px;font-size:15px;font-weight:700;color:white;cursor:pointer;font-family:inherit">비밀번호 변경하기</button>
+      <div id="pw-msg" style="margin-top:12px;font-size:13px;text-align:center;min-height:20px"></div>
+    </div>
+    <div class="card" style="border-top:4px solid #ef4444">
+      <div class="card-title" style="color:#e53e3e">⚠️ 데이터 관리</div>
+      <p style="font-size:13px;color:#888;line-height:1.7;margin-bottom:16px">모든 설문 데이터를 삭제합니다. 이 작업은 되돌릴 수 없어요!</p>
+      <button onclick="doReset()" style="width:100%;padding:13px;background:#fff5f5;border:2px solid #fecaca;border-radius:13px;font-size:14px;font-weight:700;color:#e53e3e;cursor:pointer;font-family:inherit">🗑 전체 데이터 삭제</button>
+    </div>
+  </div>`;
+}
+
+function changePW(){
+  const cur=$('pw-cur')?.value, nw=$('pw-new')?.value, nw2=$('pw-new2')?.value;
+  const msg=$('pw-msg');
+  if(!msg)return;
+  if(cur!==getPW()){msg.style.color='#e53e3e';msg.textContent='❌ 현재 비밀번호가 맞지 않아요';return;}
+  if(!nw||nw.length<4){msg.style.color='#e53e3e';msg.textContent='❌ 새 비밀번호는 4자 이상이어야 해요';return;}
+  if(nw!==nw2){msg.style.color='#e53e3e';msg.textContent='❌ 새 비밀번호가 일치하지 않아요';return;}
+  setPW(nw);
+  msg.style.color='#22c55e';msg.textContent='✅ 비밀번호가 변경되었어요!';
+  $('pw-cur').value='';$('pw-new').value='';$('pw-new2').value='';
+}
+
+/* ═══ RESET ═══ */
+function doReset(){if(confirm('모든 데이터를 삭제할까요?\n이 작업은 되돌릴 수 없어요!')){localStorage.removeItem(KEY);renderDash();}}
+</script>
+
+
+</body></html>
